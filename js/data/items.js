@@ -695,5 +695,33 @@ window.SEED_ITEMS = [
     "image": "images/items/item-24.webp",
     "note": "",
     "createdAt": "2026-10-18T17:36:00+09:00"
+  },
+  {
+    "id": "seed-25",
+    "brand": "HANES×DOORS",
+    "name": "BEEFY-T DOORS FIT LONG-SLEEVE",
+    "category": "tee",
+    "size": "XL",
+    "measurements": [
+      {
+        "key": "肩幅",
+        "value": "54"
+      },
+      {
+        "key": "身幅",
+        "value": "62"
+      },
+      {
+        "key": "着丈",
+        "value": "75"
+      },
+      {
+        "key": "袖丈",
+        "value": "62"
+      }
+    ],
+    "image": "images/items/item-25.webp",
+    "note": "カラー：グレー",
+    "createdAt": "2026-10-31T12:00:00+09:00"
   }
 ];
