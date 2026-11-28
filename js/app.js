@@ -12,7 +12,21 @@
     query: "",
     sort: "new",
     dir: "desc",
+    hidden: new Set(),   // 非表示にしたアイテムの id（この端末の localStorage に記憶）
+    showHidden: false,   // 非表示のものも薄く表示するか
   };
+
+  /* ---------- 非表示（端末ごと） ---------- */
+
+  const HIDDEN_KEY = "wardrobe-size-archive:hidden";
+  const loadHidden = () => {
+    try { state.hidden = new Set(JSON.parse(localStorage.getItem(HIDDEN_KEY)) || []); }
+    catch { state.hidden = new Set(); }
+  };
+  const saveHidden = () => {
+    try { localStorage.setItem(HIDDEN_KEY, JSON.stringify([...state.hidden])); } catch { /* 記憶できない端末では今回だけ */ }
+  };
+  const isHidden = (item) => state.hidden.has(item.id);
 
   const $ = (sel) => document.querySelector(sel);
   const el = {
@@ -37,6 +51,7 @@
     postModal: $("#postModal"),
     postForm: $("#postForm"),
     footer: $("#footerNote"),
+    hiddenToggle: $("#hiddenToggle"),
     toast: $("#toast"),
   };
 
@@ -151,6 +166,7 @@
   function filtered() {
     const q = normalize(state.query);
     return state.items.filter((i) => {
+      if (!state.showHidden && isHidden(i)) return false;
       if (state.categories.size && !state.categories.has(i.category)) return false;
       if (state.brands.size && !state.brands.has(brandKey(i.brand))) return false;
       if (state.sizes.size && !state.sizes.has(sizeLabel(i.size))) return false;
@@ -167,8 +183,9 @@
       : `<span class="card__noimage">No Image</span>`;
     return `
       <li>
-        <a class="card" href="#/item/${encodeURIComponent(item.id)}" aria-label="${esc(item.brand)} ${esc(item.name)}">
+        <a class="card${isHidden(item) ? " is-hidden" : ""}" href="#/item/${encodeURIComponent(item.id)}" aria-label="${esc(item.brand)} ${esc(item.name)}">
           <svg class="card__plus" viewBox="0 0 33 33" aria-hidden="true"><path d="M15.28 4.9h2.44v23.2h-2.44zM4.9 15.28h23.2v2.44H4.9z"/></svg>
+          ${isHidden(item) ? `<span class="card__hidden">Hidden</span>` : ""}
           <div class="card__image">${img}</div>
           <div class="card__info">
             <p class="card__brand">${esc(item.brand)}</p>
@@ -182,8 +199,14 @@
     const list = sortItems(filtered());
     el.grid.innerHTML = list.map(cardHTML).join("");
     el.empty.hidden = list.length > 0;
+    // 全件数は非表示を除いた数（非表示も表示中なら全部）
+    const hiddenCount = state.items.filter(isHidden).length;
+    const total = state.showHidden ? state.items.length : state.items.length - hiddenCount;
     el.count.innerHTML = `<b>${list.length}</b> Items` +
-      (list.length !== state.items.length ? `<span> / ${state.items.length}</span>` : "");
+      (list.length !== total ? `<span> / ${total}</span>` : "");
+    el.hiddenToggle.hidden = hiddenCount === 0;
+    el.hiddenToggle.textContent = state.showHidden ? `非表示 ${hiddenCount}件を隠す` : `非表示 ${hiddenCount}件を表示`;
+    el.hiddenToggle.setAttribute("aria-pressed", String(state.showHidden));
     const active = state.categories.size + state.brands.size + state.sizes.size + (state.query ? 1 : 0);
     el.toggle.classList.toggle("has-filter", active > 0);
   }
@@ -276,7 +299,10 @@
 
           <div class="detail__foot">
             <span>${isNaN(date) ? "" : `登録 ${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, "0")}.${String(date.getDate()).padStart(2, "0")}`}</span>
-            ${deletable ? `<button type="button" class="text-btn text-btn--danger" data-delete="${esc(item.id)}">このアイテムを削除</button>` : ""}
+            <span class="detail__actions">
+              <button type="button" class="text-btn" data-hide="${esc(item.id)}">${isHidden(item) ? "再表示する" : "非表示にする"}</button>
+              ${deletable ? `<button type="button" class="text-btn text-btn--danger" data-delete="${esc(item.id)}">このアイテムを削除</button>` : ""}
+            </span>
           </div>
         </div>
       </article>`;
@@ -298,6 +324,17 @@
     });
     el.modal.addEventListener("click", async (e) => {
       if (e.target === el.modal || e.target.closest("[data-close]")) return el.modal.close();
+      const hide = e.target.closest("[data-hide]");
+      if (hide) {
+        const id = hide.dataset.hide;
+        const hiding = !state.hidden.has(id);
+        hiding ? state.hidden.add(id) : state.hidden.delete(id);
+        saveHidden();
+        el.modal.close();
+        render();
+        toast(hiding ? "非表示にしました（この端末のみ）" : "再表示しました");
+        return;
+      }
       const del = e.target.closest("[data-delete]");
       if (!del) return;
       const item = state.items.find((i) => i.id === del.dataset.delete);
@@ -495,6 +532,11 @@
   };
 
   async function init() {
+    loadHidden();
+    el.hiddenToggle.addEventListener("click", () => {
+      state.showHidden = !state.showHidden;
+      render();
+    });
     buildSort();
     bindPanel();
     bindModal();

@@ -36,7 +36,11 @@
 
   <!-- 件数・並び替え -->
   <div class="toolbar">
-    <p class="toolbar__count" id="resultCount" aria-live="polite"></p>
+    <div class="toolbar__left">
+      <p class="toolbar__count" id="resultCount" aria-live="polite"></p>
+      <!-- 非表示にしたアイテムがあるときだけ表示。押すと非表示のものも薄く表示する -->
+      <button type="button" class="hidden-toggle" id="hiddenToggle" aria-pressed="false" hidden></button>
+    </div>
     <div class="sort">
       <label class="sort__label" for="sortKey">Sort</label>
       <div class="sort__select">

@@ -114,6 +114,25 @@ img { display: block; max-width: 100%; }
   color: rgba(255, 255, 255, .6);
 }
 .toolbar__count b { font-size: 16px; font-weight: 700; color: var(--white); margin-right: 4px; }
+.toolbar__left {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+/* 非表示の件数／表示切り替え */
+.hidden-toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 12px;
+  color: rgba(255, 255, 255, .6);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.hidden-toggle:hover,
+.hidden-toggle[aria-pressed="true"] { color: var(--white); }
 
 .sort {
   display: flex;
@@ -224,6 +243,23 @@ img { display: block; max-width: 100%; }
 .card:hover .card__plus,
 .card:focus-visible .card__plus { opacity: 1; }
 .card:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+/* 非表示にしたアイテム（「非表示を表示」のときだけ並ぶ） */
+.card.is-hidden > :not(.card__hidden) { opacity: .35; }
+.card__hidden {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--white);
+  font-family: var(--font-en);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
 
 .card__image {
   flex: 1 1 0;
@@ -591,6 +627,7 @@ img { display: block; max-width: 100%; }
   font-size: 12px;
   color: var(--text-sub);
 }
+.detail__actions { display: flex; gap: 20px; }
 
 /* ---------- 投稿フォーム ---------- */
 
