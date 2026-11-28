@@ -114,21 +114,15 @@ img { display: block; max-width: 100%; }
   color: rgba(255, 255, 255, .6);
 }
 .toolbar__count b { font-size: 16px; font-weight: 700; color: var(--white); margin-right: 4px; }
-.toolbar__left {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 4px 14px;
-}
 /* 非表示の件数／表示切り替え：目のアイコン＋件数のピル。表示中は白塗り（押された状態） */
 .hidden-toggle {
-  align-self: center;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   height: 31px;
   padding: 0 12px;
-  border: 1px solid rgba(255, 255, 255, .6);
+  margin-right: 8px; /* 並び替え（Sort）とは少し離す */
+  border: 1px solid var(--white);
   border-radius: 50px;
   background: none;
   color: var(--white);
@@ -140,7 +134,7 @@ img { display: block; max-width: 100%; }
   transition: border-color .2s ease, background-color .2s ease;
 }
 .hidden-toggle[hidden] { display: none; }
-.hidden-toggle:hover { border-color: var(--white); }
+.hidden-toggle:hover { background: rgba(255, 255, 255, .12); }
 .hidden-toggle[aria-pressed="true"] {
   border-color: var(--white);
   background: var(--white);
@@ -854,6 +848,14 @@ select.field__input { cursor: pointer; }
 
   .toolbar { padding: 22px 12px 12px; }
   .sort__label { display: none; }
+  /* 件数＋非表示ピル＋並び替えを1行に収める */
+  .toolbar { gap: 8px; }
+  .toolbar__count { flex: none; white-space: nowrap; }
+  .sort { gap: 6px; min-width: 0; }
+  .hidden-toggle { margin-right: 0; padding: 0 10px; gap: 5px; }
+  .sort select { padding: 0 26px 0 12px; }
+  .sort__select::after { right: 11px; }
+  .sort__dir { padding: 0 11px; }
 
   .item-grid { grid-template-columns: repeat(2, 1fr); }
   .card__image { margin: 7% 10% 3%; }
