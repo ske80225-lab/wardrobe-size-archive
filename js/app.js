@@ -300,7 +300,9 @@
           <div class="detail__foot">
             <span>${isNaN(date) ? "" : `登録 ${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, "0")}.${String(date.getDate()).padStart(2, "0")}`}</span>
             <span class="detail__actions">
-              <button type="button" class="text-btn" data-hide="${esc(item.id)}">${isHidden(item) ? "再表示する" : "非表示にする"}</button>
+              ${isHidden(item)
+                ? `<button type="button" class="icon-btn" data-hide="${esc(item.id)}" aria-label="再表示する" title="再表示する"><img src="images/ui/view.svg" alt="" width="18.54" height="13"></button>`
+                : `<button type="button" class="icon-btn" data-hide="${esc(item.id)}" aria-label="非表示にする" title="非表示にする"><img src="images/ui/view-hide.svg" alt="" width="18.6236" height="16.8536"></button>`}
               ${deletable ? `<button type="button" class="text-btn text-btn--danger" data-delete="${esc(item.id)}">このアイテムを削除</button>` : ""}
             </span>
           </div>

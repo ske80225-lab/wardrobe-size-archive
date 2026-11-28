@@ -627,7 +627,22 @@ img { display: block; max-width: 100%; }
   font-size: 12px;
   color: var(--text-sub);
 }
-.detail__actions { display: flex; gap: 20px; }
+.detail__actions { display: flex; align-items: center; gap: 20px; }
+/* 非表示／再表示（目のアイコン 24px。Figma 119:3526 / 119:3527） */
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  opacity: .85;
+}
+.icon-btn:hover { opacity: 1; }
+.icon-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+.icon-btn > img { display: block; }
 
 /* ---------- 投稿フォーム ---------- */
 
