@@ -205,7 +205,12 @@
     el.count.innerHTML = `<b>${list.length}</b> Items` +
       (list.length !== total ? `<span> / ${total}</span>` : "");
     el.hiddenToggle.hidden = hiddenCount === 0;
-    el.hiddenToggle.textContent = state.showHidden ? `非表示 ${hiddenCount}件を隠す` : `非表示 ${hiddenCount}件を表示`;
+    // アイコンは「いまの状態」：隠している＝斜線付きの目、表示中＝目。押すと切り替わる
+    const label = state.showHidden ? `非表示 ${hiddenCount}件を隠す` : `非表示 ${hiddenCount}件を表示`;
+    el.hiddenToggle.innerHTML =
+      `<span class="eye-icon${state.showHidden ? "" : " eye-icon--hide"}" aria-hidden="true"></span>${hiddenCount}`;
+    el.hiddenToggle.setAttribute("aria-label", label);
+    el.hiddenToggle.title = label;
     el.hiddenToggle.setAttribute("aria-pressed", String(state.showHidden));
     const active = state.categories.size + state.brands.size + state.sizes.size + (state.query ? 1 : 0);
     el.toggle.classList.toggle("has-filter", active > 0);
@@ -300,9 +305,10 @@
           <div class="detail__foot">
             <span>${isNaN(date) ? "" : `登録 ${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, "0")}.${String(date.getDate()).padStart(2, "0")}`}</span>
             <span class="detail__actions">
+              ${/* アイコンは「いまの状態」（一覧の件数横と同じ）：表示中＝目、非表示＝斜線付きの目。押すと切り替わる */""}
               ${isHidden(item)
-                ? `<button type="button" class="icon-btn" data-hide="${esc(item.id)}" aria-label="再表示する" title="再表示する"><img src="images/ui/view.svg" alt="" width="18.54" height="13"></button>`
-                : `<button type="button" class="icon-btn" data-hide="${esc(item.id)}" aria-label="非表示にする" title="非表示にする"><img src="images/ui/view-hide.svg" alt="" width="18.6236" height="16.8536"></button>`}
+                ? `<button type="button" class="icon-btn" data-hide="${esc(item.id)}" aria-label="非表示中（押すと再表示）" title="非表示中（押すと再表示）"><img src="images/ui/view-hide.svg" alt="" width="18.6236" height="16.8536"></button>`
+                : `<button type="button" class="icon-btn" data-hide="${esc(item.id)}" aria-label="表示中（押すと非表示）" title="表示中（押すと非表示）"><img src="images/ui/view.svg" alt="" width="18.54" height="13"></button>`}
               ${deletable ? `<button type="button" class="text-btn text-btn--danger" data-delete="${esc(item.id)}">このアイテムを削除</button>` : ""}
             </span>
           </div>

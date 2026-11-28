@@ -120,19 +120,47 @@ img { display: block; max-width: 100%; }
   flex-wrap: wrap;
   gap: 4px 14px;
 }
-/* 非表示の件数／表示切り替え */
+/* 非表示の件数／表示切り替え：目のアイコン＋件数のピル。表示中は白塗り（押された状態） */
 .hidden-toggle {
-  padding: 0;
-  border: 0;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 31px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, .6);
+  border-radius: 50px;
   background: none;
+  color: var(--white);
+  font-family: var(--font-en);
   font-size: 12px;
-  color: rgba(255, 255, 255, .6);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  font-weight: 600;
+  line-height: 1;
   cursor: pointer;
+  transition: border-color .2s ease, background-color .2s ease;
 }
-.hidden-toggle:hover,
-.hidden-toggle[aria-pressed="true"] { color: var(--white); }
+.hidden-toggle[hidden] { display: none; }
+.hidden-toggle:hover { border-color: var(--white); }
+.hidden-toggle[aria-pressed="true"] {
+  border-color: var(--white);
+  background: var(--white);
+  color: var(--panel-bg);
+}
+.hidden-toggle:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* 目のアイコン（SVG をマスクにして文字色で塗る） */
+.eye-icon {
+  flex: none;
+  width: 19px;
+  height: 13px;
+  background: currentColor;
+  -webkit-mask: url("../images/ui/view.svg") center / contain no-repeat;
+  mask: url("../images/ui/view.svg") center / contain no-repeat;
+}
+.eye-icon--hide {
+  height: 17px;
+  -webkit-mask-image: url("../images/ui/view-hide.svg");
+  mask-image: url("../images/ui/view-hide.svg");
+}
 
 .sort {
   display: flex;
