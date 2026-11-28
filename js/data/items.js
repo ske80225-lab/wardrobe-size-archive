@@ -771,5 +771,37 @@ window.SEED_ITEMS = [
     "image": "images/items/item-27.webp",
     "note": "カラー：ブラック／FREAK'S STORE 別注",
     "createdAt": "2026-11-28T12:30:00+09:00"
+  },
+  {
+    "id": "seed-28",
+    "brand": "FreshService",
+    "name": "CORPORATE EASY PANTS",
+    "category": "pants",
+    "size": "M",
+    "measurements": [
+      {
+        "key": "ウエスト",
+        "value": "～104"
+      },
+      {
+        "key": "股上",
+        "value": "39.5"
+      },
+      {
+        "key": "股下",
+        "value": "71"
+      },
+      {
+        "key": "ワタリ",
+        "value": "36"
+      },
+      {
+        "key": "裾幅",
+        "value": "21"
+      }
+    ],
+    "image": "images/items/item-28.webp",
+    "note": "カラー：ベージュ",
+    "createdAt": "2026-11-28T23:30:00+09:00"
   }
 ];
