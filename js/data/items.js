@@ -723,5 +723,53 @@ window.SEED_ITEMS = [
     "image": "images/items/item-25.webp",
     "note": "カラー：グレー",
     "createdAt": "2026-10-31T12:00:00+09:00"
+  },
+  {
+    "id": "seed-26",
+    "brand": "Snow Peak",
+    "name": "Nylon Tussah Utility Storage Vest",
+    "category": "vest",
+    "size": "M",
+    "measurements": [
+      {
+        "key": "身幅",
+        "value": "59"
+      },
+      {
+        "key": "着丈",
+        "value": "72.5"
+      }
+    ],
+    "image": "images/items/item-26.webp",
+    "note": "カラー：ネイビー",
+    "createdAt": "2026-11-28T12:00:00+09:00"
+  },
+  {
+    "id": "seed-27",
+    "brand": "+phenix",
+    "name": "別注 GORE-TEX WINDSTOPPER SHORT MODS COAT",
+    "category": "coat",
+    "size": "M",
+    "measurements": [
+      {
+        "key": "肩幅",
+        "value": "59.5"
+      },
+      {
+        "key": "身幅",
+        "value": "73.5"
+      },
+      {
+        "key": "着丈",
+        "value": "75"
+      },
+      {
+        "key": "袖丈",
+        "value": "60"
+      }
+    ],
+    "image": "images/items/item-27.webp",
+    "note": "カラー：ブラック／FREAK'S STORE 別注",
+    "createdAt": "2026-11-28T12:30:00+09:00"
   }
 ];
