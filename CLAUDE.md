@@ -5,8 +5,8 @@
 
 - 元データ：Notion「サイズ表」ページのエクスポート
   `~/Downloads/6d553c7e-…_ExportBlock-…/サイズ表 1e14d039994e8151ae08e74f129dbebe.html`（23アイテム、画像は同階層の `サイズ表/` フォルダ）
-- デザイントーン：ローカルの「エンブレム図鑑」（`~/Desktop/Claude Code Works/エンブレム図鑑`）を踏襲
-- コード一式はこのフォルダ（`~/Desktop/Claude Code Works/サイズ表/`）。最初は `サイズ図鑑/` に作り、2026-10-18 にここへ移動
+- デザイントーン：ローカルの「エンブレム図鑑」（`~/Desktop/Claude Code Private/エンブレム図鑑`）を踏襲
+- コード一式はこのフォルダ（`~/Desktop/Claude Code Private/サイズ表/`）。最初は `サイズ図鑑/` に作り、2026-10-18 にここへ移動
 - 構成：素の HTML / CSS / JavaScript（ビルドなし・フレームワークなし）。`<script>` を順に読む
 - 状況（2026-10-18）：プレビュー段階。`tools/server.py` で一覧・並び替え・絞り込み・投稿（webp 保存）・詳細・削除の動作確認済み
 - **運用方針（2026-10-18 ユーザー決定）**：スマホでも投稿・閲覧したい／GitHub Pages で公開してどこからでも見たい
@@ -93,7 +93,7 @@
 - 古い JS がキャッシュされているとデモモードのまま動くことがある → 再読み込み
 
 ```bash
-cd "/Users/yosukekobayashi/Desktop/Claude Code Works/サイズ表" && python3 tools/server.py
+cd "/Users/yosukekobayashi/Desktop/Claude Code Private/サイズ表" && python3 tools/server.py
 ```
 
 ## 未対応・次の候補
