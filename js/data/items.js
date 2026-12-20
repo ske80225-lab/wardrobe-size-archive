@@ -803,5 +803,33 @@ window.SEED_ITEMS = [
     "image": "images/items/item-28.webp",
     "note": "カラー：ベージュ",
     "createdAt": "2026-11-28T23:30:00+09:00"
+  },
+  {
+    "id": "seed-29",
+    "brand": "hinto",
+    "name": "6ozデニムGジャン",
+    "category": "jacket",
+    "size": "2",
+    "measurements": [
+      {
+        "key": "着丈",
+        "value": "67"
+      },
+      {
+        "key": "身幅",
+        "value": "68"
+      },
+      {
+        "key": "肩幅",
+        "value": "50"
+      },
+      {
+        "key": "袖丈",
+        "value": "59"
+      }
+    ],
+    "image": "images/items/item-29.webp",
+    "note": "カラー：インディゴ",
+    "createdAt": "2026-12-20T12:00:00+09:00"
   }
 ];
