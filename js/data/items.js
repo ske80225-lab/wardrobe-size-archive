@@ -831,5 +831,33 @@ window.SEED_ITEMS = [
     "image": "images/items/item-29.webp",
     "note": "カラー：インディゴ",
     "createdAt": "2026-12-20T12:00:00+09:00"
+  },
+  {
+    "id": "seed-30",
+    "brand": "FreshService",
+    "name": "2-PACK CORPORATE L/S MOCK NECK TEE",
+    "category": "tee",
+    "size": "S",
+    "measurements": [
+      {
+        "key": "着丈",
+        "value": "72"
+      },
+      {
+        "key": "身幅",
+        "value": "58"
+      },
+      {
+        "key": "肩幅",
+        "value": "54"
+      },
+      {
+        "key": "袖丈",
+        "value": "61"
+      }
+    ],
+    "image": "images/items/item-30.webp",
+    "note": "カラー：ブラック",
+    "createdAt": "2026-12-27T12:00:00+09:00"
   }
 ];
