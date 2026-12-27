@@ -859,5 +859,33 @@ window.SEED_ITEMS = [
     "image": "images/items/item-30.webp",
     "note": "カラー：ブラック",
     "createdAt": "2026-12-27T12:00:00+09:00"
+  },
+  {
+    "id": "seed-31",
+    "brand": "無印",
+    "name": "洗いざらしブロードオーバーシャツ",
+    "category": "shirt",
+    "size": "L",
+    "measurements": [
+      {
+        "key": "着丈",
+        "value": "76"
+      },
+      {
+        "key": "身幅",
+        "value": "63"
+      },
+      {
+        "key": "肩幅",
+        "value": "53"
+      },
+      {
+        "key": "袖丈",
+        "value": "60"
+      }
+    ],
+    "image": "images/items/item-31.webp",
+    "note": "カラー：ブラック",
+    "createdAt": "2026-12-27T15:30:00+09:00"
   }
 ];
