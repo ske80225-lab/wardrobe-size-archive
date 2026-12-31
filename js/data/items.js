@@ -887,5 +887,33 @@ window.SEED_ITEMS = [
     "image": "images/items/item-31.webp",
     "note": "カラー：ブラック",
     "createdAt": "2026-12-27T15:30:00+09:00"
+  },
+  {
+    "id": "seed-32",
+    "brand": "ユニクロ",
+    "name": "フリースボタンナッププルオーバー",
+    "category": "sweat",
+    "size": "XL",
+    "measurements": [
+      {
+        "key": "着丈",
+        "value": "72"
+      },
+      {
+        "key": "身幅",
+        "value": "64.5"
+      },
+      {
+        "key": "肩幅",
+        "value": "52"
+      },
+      {
+        "key": "裄丈",
+        "value": "88"
+      }
+    ],
+    "image": "images/items/item-32.webp",
+    "note": "カラー：ダークグレイ",
+    "createdAt": "2026-12-31T14:15:00+09:00"
   }
 ];
