@@ -915,5 +915,29 @@ window.SEED_ITEMS = [
     "image": "images/items/item-32.webp",
     "note": "カラー：ダークグレイ",
     "createdAt": "2026-12-31T14:15:00+09:00"
+  },
+  {
+    "id": "seed-33",
+    "brand": "WILD THINGS",
+    "name": "レベル3 シャギージャケット",
+    "category": "jacket",
+    "size": "L",
+    "measurements": [
+      {
+        "key": "着丈",
+        "value": "73"
+      },
+      {
+        "key": "身幅",
+        "value": "63"
+      },
+      {
+        "key": "裄丈",
+        "value": "89"
+      }
+    ],
+    "image": "images/items/item-33.webp",
+    "note": "カラー：グレー",
+    "createdAt": "2027-01-01T14:15:00+09:00"
   }
 ];
